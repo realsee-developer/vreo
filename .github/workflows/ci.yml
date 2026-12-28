@@ -13,7 +13,9 @@ on:
 jobs:
   build:
     name: Build and Test
-    runs-on: ubuntu-latest
+    runs-on:
+      group: realsee-ci
+      labels: realsee-ci
     
     strategy:
       matrix:

@@ -23,7 +23,9 @@ concurrency:
 jobs:
   build:
     name: Build Examples
-    runs-on: ubuntu-latest
+    runs-on:
+      group: realsee-ci
+      labels: realsee-ci
     
     steps:
       - name: Checkout code
@@ -62,7 +64,9 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on:
+      group: realsee-ci
+      labels: realsee-ci
     needs: build
     
     steps:
